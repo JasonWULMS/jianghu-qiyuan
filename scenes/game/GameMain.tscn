@@ -1,0 +1,215 @@
+[gd_scene load_steps=3 format=3 uid="uid://gamemain0000000001"]
+
+[ext_resource type="Script" path="res://scenes/game/GameMain.gd" id="1_gamemain"]
+[ext_resource type="Texture2D" path="res://assets/ui/backgrounds/main_menu_bg.jpg" id="2_bg"]
+
+[node name="GameMain" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_gamemain")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+stretch_mode = 1
+
+[node name="TopBar" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(0, 60)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+grow_horizontal = 2
+
+[node name="HBox" type="HBoxContainer" parent="TopBar"]
+layout_mode = 2
+
+[node name="PlayerInfo" type="HBoxContainer" parent="TopBar/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PlayerName" type="Label" parent="TopBar/HBox/PlayerInfo"]
+layout_mode = 2
+text = "玩家名称"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="LevelLabel" type="Label" parent="TopBar/HBox/PlayerInfo"]
+layout_mode = 2
+text = "Lv.1"
+theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="HPBar" type="ProgressBar" parent="TopBar/HBox/PlayerInfo"]
+custom_minimum_size = Vector2(100, 20)
+layout_mode = 2
+value = 100.0
+show_percentage = false
+
+[node name="IPBar" type="ProgressBar" parent="TopBar/HBox/PlayerInfo"]
+custom_minimum_size = Vector2(80, 20)
+layout_mode = 2
+value = 50.0
+show_percentage = false
+
+[node name="GoldLabel" type="Label" parent="TopBar/HBox/PlayerInfo"]
+layout_mode = 2
+text = "金币: 0"
+theme_override_colors/font_color = Color(1, 0.85, 0.3, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="MenuButtons" type="HBoxContainer" parent="TopBar/HBox"]
+layout_mode = 2
+
+[node name="MenuBtn" type="Button" parent="TopBar/HBox/MenuButtons"]
+layout_mode = 2
+text = "菜单"
+
+[node name="SaveBtn" type="Button" parent="TopBar/HBox/MenuButtons"]
+layout_mode = 2
+text = "存档"
+
+[node name="MainArea" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = 30.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="LeftPanel" type="PanelContainer" parent="MainArea"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MainArea/LeftPanel"]
+layout_mode = 2
+
+[node name="LocationTitle" type="Label" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+text = "当前位置"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="LocationName" type="Label" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+text = "青云村"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 24
+
+[node name="LocationDesc" type="Label" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+text = "一个宁静的小村庄"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="Divider" type="HSeparator" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+
+[node name="ActionsTitle" type="Label" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+text = "可用行动"
+theme_override_colors/font_color = Color(0.85, 0.7, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="ActionButtons" type="VBoxContainer" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ExploreBtn" type="Button" parent="MainArea/LeftPanel/VBox/ActionButtons"]
+layout_mode = 2
+text = "探索"
+
+[node name="RestBtn" type="Button" parent="MainArea/LeftPanel/VBox/ActionButtons"]
+layout_mode = 2
+text = "休息"
+
+[node name="TrainBtn" type="Button" parent="MainArea/LeftPanel/VBox/ActionButtons"]
+layout_mode = 2
+text = "修炼"
+
+[node name="ShopBtn" type="Button" parent="MainArea/LeftPanel/VBox/ActionButtons"]
+layout_mode = 2
+text = "商店"
+
+[node name="Divider2" type="HSeparator" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+
+[node name="TravelTitle" type="Label" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+text = "前往"
+theme_override_colors/font_color = Color(0.85, 0.7, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="TravelButtons" type="VBoxContainer" parent="MainArea/LeftPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="CenterPanel" type="PanelContainer" parent="MainArea"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CenterVBox" type="VBoxContainer" parent="MainArea/CenterPanel"]
+layout_mode = 2
+
+[node name="EventLog" type="RichTextLabel" parent="MainArea/CenterPanel/CenterVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+text = "[color=#f0d080]欢迎来到江湖奇缘！[/color]
+
+你站在青云村的村口，眼前是一片宁静的景象。
+村民们来来往往，远处传来铁匠铺的打铁声。
+
+[color=#80c080]提示：探索周围可以发现更多有趣的事物。[/color]"
+
+[node name="RightPanel" type="PanelContainer" parent="MainArea"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="VBox" type="VBoxContainer" parent="MainArea/RightPanel"]
+layout_mode = 2
+
+[node name="NPCsTitle" type="Label" parent="MainArea/RightPanel/VBox"]
+layout_mode = 2
+text = "此地人物"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.75, 0.4, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="NPCList" type="VBoxContainer" parent="MainArea/RightPanel/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="BottomBar" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBox" type="HBoxContainer" parent="BottomBar"]
+layout_mode = 2
+alignment = 1
+
+[node name="StatusLabel" type="Label" parent="BottomBar/HBox"]
+layout_mode = 2
+text = "状态正常"
+theme_override_colors/font_color = Color(0.7, 0.85, 0.7, 1)

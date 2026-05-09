@@ -1,0 +1,376 @@
+[gd_scene load_steps=6 format=3 uid="uid://charcreation00001"]
+
+[ext_resource type="Script" uid="uid://ccharcreation000001" path="res://scenes/character_creation/CharacterCreation.gd" id="1_charcreation"]
+
+[sub_resource type="ButtonGroup" id="GenderButtonGroup"]
+allow_reselect = false
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel"]
+bg_color = Color(0.12, 0.04, 0.02, 0.95)
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.7, 0.5, 0.25, 0.7)
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_size = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button"]
+bg_color = Color(0.25, 0.1, 0.05, 0.95)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.65, 0.45, 0.2, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.4, 0.15, 0.08, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.9, 0.65, 0.3, 0.9)
+
+[node name="CharacterCreation" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_charcreation")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.02, 0.01, 1)
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 80.0
+grow_horizontal = 2
+text = "创建角色"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.95, 0.78, 0.35, 1)
+theme_override_font_sizes/font_size = 36
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 50.0
+offset_top = -250.0
+offset_right = -50.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+
+[node name="LeftPanel" type="PanelContainer" parent="MainContainer"]
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/LeftPanel"]
+layout_mode = 2
+theme_override_constants/separation = 15
+
+[node name="SectionTitle" type="Label" parent="MainContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+text = "基本信息"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.7, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="NameLabel" type="Label" parent="MainContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+text = "姓名"
+theme_override_colors/font_color = Color(0.8, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="NameInput" type="LineEdit" parent="MainContainer/LeftPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+placeholder_text = "输入角色姓名"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="GenderLabel" type="Label" parent="MainContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+text = "性别"
+theme_override_colors/font_color = Color(0.8, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="GenderContainer" type="HBoxContainer" parent="MainContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="GenderMale" type="Button" parent="MainContainer/LeftPanel/VBoxContainer/GenderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_pressed = true
+button_group = SubResource("GenderButtonGroup")
+text = "男"
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_colors/font_color = Color(0.95, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="GenderFemale" type="Button" parent="MainContainer/LeftPanel/VBoxContainer/GenderContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+toggle_mode = true
+button_group = SubResource("GenderButtonGroup")
+text = "女"
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_colors/font_color = Color(0.95, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 18
+
+[node name="BackgroundLabel" type="Label" parent="MainContainer/LeftPanel/VBoxContainer"]
+layout_mode = 2
+text = "出身"
+theme_override_colors/font_color = Color(0.8, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="BackgroundOption" type="OptionButton" parent="MainContainer/LeftPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.85, 0.6, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="BackgroundDesc" type="Label" parent="MainContainer/LeftPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+text = "选择出身背景"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.55, 0.35, 1)
+theme_override_font_sizes/font_size = 14
+
+[node name="RightPanel" type="PanelContainer" parent="MainContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxFlat_panel")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainContainer/RightPanel"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="SectionTitle" type="Label" parent="MainContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "属性与特性"
+horizontal_alignment = 1
+theme_override_colors/font_color = Color(0.9, 0.7, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+
+[node name="StatsTitle" type="Label" parent="MainContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "六维属性"
+theme_override_colors/font_color = Color(0.8, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="StatsContainer" type="GridContainer" parent="MainContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+columns = 4
+theme_override_constants/h_separation = 15
+theme_override_constants/v_separation = 8
+
+[node name="StrengthLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "力量"
+theme_override_colors/font_color = Color(0.75, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="StrengthValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "10.0"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="AgilityLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "敏捷"
+theme_override_colors/font_color = Color(0.75, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="AgilityValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "10.0"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="EnduranceLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "耐力"
+theme_override_colors/font_color = Color(0.75, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="EnduranceValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "10.0"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="IntelligenceLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "悟性"
+theme_override_colors/font_color = Color(0.75, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="IntelligenceValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "10.0"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="SpiritLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "根骨"
+theme_override_colors/font_color = Color(0.75, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="SpiritValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "10.0"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="CharmLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "魅力"
+theme_override_colors/font_color = Color(0.75, 0.6, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="CharmValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "10.0"
+theme_override_colors/font_color = Color(0.95, 0.85, 0.55, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="StatsTotalLabel" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "总计"
+theme_override_colors/font_color = Color(0.9, 0.75, 0.45, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="StatsTotalValue" type="Label" parent="MainContainer/RightPanel/VBoxContainer/StatsContainer"]
+layout_mode = 2
+text = "60.0"
+theme_override_colors/font_color = Color(1, 0.85, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="RerollStatsButton" type="Button" parent="MainContainer/RightPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+text = "重随属性"
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_colors/font_color = Color(0.95, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="Spacer1" type="Control" parent="MainContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 10)
+
+[node name="TraitsTitle" type="Label" parent="MainContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+text = "角色特性"
+theme_override_colors/font_color = Color(0.8, 0.65, 0.4, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="TraitsContainer" type="VBoxContainer" parent="MainContainer/RightPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Trait1Name" type="Label" parent="MainContainer/RightPanel/VBoxContainer/TraitsContainer"]
+layout_mode = 2
+text = "特性1"
+theme_override_colors/font_color = Color(0.4, 0.9, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Trait1Desc" type="Label" parent="MainContainer/RightPanel/VBoxContainer/TraitsContainer"]
+layout_mode = 2
+text = "特性描述"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.55, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="Trait2Name" type="Label" parent="MainContainer/RightPanel/VBoxContainer/TraitsContainer"]
+layout_mode = 2
+text = "特性2"
+theme_override_colors/font_color = Color(0.9, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 15
+
+[node name="Trait2Desc" type="Label" parent="MainContainer/RightPanel/VBoxContainer/TraitsContainer"]
+layout_mode = 2
+text = "特性描述"
+autowrap_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.55, 0.35, 1)
+theme_override_font_sizes/font_size = 13
+
+[node name="RerollTraitsButton" type="Button" parent="MainContainer/RightPanel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 35)
+layout_mode = 2
+text = "重随特性"
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_colors/font_color = Color(0.95, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 16
+
+[node name="BottomContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 50.0
+offset_top = -80.0
+offset_right = -50.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 0
+alignment = 1
+theme_override_constants/separation = 50
+
+[node name="BackButton" type="Button" parent="BottomContainer"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "返回"
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_colors/font_color = Color(0.95, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 20
+
+[node name="ConfirmButton" type="Button" parent="BottomContainer"]
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+text = "开始江湖"
+theme_override_styles/normal = SubResource("StyleBoxFlat_button")
+theme_override_styles/hover = SubResource("StyleBoxFlat_button_hover")
+theme_override_colors/font_color = Color(0.95, 0.8, 0.5, 1)
+theme_override_font_sizes/font_size = 20
